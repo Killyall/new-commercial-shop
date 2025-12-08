@@ -1,0 +1,226 @@
+/* ===== BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #0c0c0e;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+a {
+    color: #00f0ff;
+    text-decoration: none;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #111113;
+    border-bottom: 1px solid #1f1f22;
+    padding: 20px 0;
+}
+
+.nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+}
+
+.nav a:hover {
+    color: #ff0066;
+    transition: 0.3s;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin-top: 50px;
+    background: #111113;
+    border-top: 1px solid #1f1f22;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+/* ===== FAQ ===== */
+.faq-item {
+    border-bottom: 1px solid #27272a;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px 0;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 20px;
+    cursor: pointer;
+    color: #00f0ff;
+}
+
+.faq-question:hover {
+    color: #ff0066;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+.faq-answer.active {
+    max-height: 200px;
+    opacity: 1;
+}
+
+/* ===== ABOUT ===== */
+.about-block {
+    background: #111113;
+    padding: 25px;
+    border: 1px solid #1f1f22;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.about-title {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #00f0ff;
+}
+
+/* ===== ADAPTIVE ===== */
+@media (max-width: 375px) {
+    .nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+/* Главная: категории */
+.home-categories {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.home-category {
+    background: #111113;
+    border: 1px solid #1f1f22;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,255,255,0.2);
+}
+
+.home-category img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.home-category h3 {
+    color: #00f0ff;
+}
+
+/* Новинки на главной */
+.home-new-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+
+/* ===== CATALOG ===== */
+.catalog-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 4 в ряд, адаптивно */
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto; /* центрируем блок */
+}
+
+.catalog-item {
+    background: #111113;
+    border: 1px solid #1f1f22;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.catalog-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,255,255,0.2);
+}
+
+.catalog-item img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.catalog-item h2 {
+    color: #00f0ff;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.catalog-item p {
+    font-size: 14px;
+    color: #e5e5e5;
+}
+.catalog-item button {
+    background: #00f0ff;
+    color: #0c0c0e;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.catalog-item button:hover {
+    background: #ff0066;
+    color: #fff;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 12, 14, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    animation: modalFade 0.3s ease;
+}
+
+@keyframes modalFade {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
